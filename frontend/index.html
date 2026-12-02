@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structured JSON Text Analyzer</title>
+  <link rel="stylesheet" href="/frontend/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Structured JSON Text Analyzer</h1>
+        <p>Convert unstructured text into schema-validated JSON with Groq + LangChain.</p>
+      </div>
+      <div class="health-pill" id="healthBadge">
+        <span class="dot" id="healthDot"></span>
+        <span id="healthText">Checking service...</span>
+      </div>
+    </header>
+
+    <section class="intro-bar" aria-label="How this app works">
+      <div class="intro-col">
+        <span class="intro-label">What text to enter</span>
+        <p class="intro-desc">
+          Paste any messy note, message, or update containing events, issues, or next steps:
+        </p>
+        <div class="pill-list">
+          <span class="pill">Bug reports</span>
+          <span class="pill">Meeting notes</span>
+          <span class="pill">Support tickets</span>
+          <span class="pill">Feature requests</span>
+          <span class="pill">Team emails</span>
+        </div>
+      </div>
+
+      <div class="intro-divider"></div>
+
+      <div class="intro-col">
+        <span class="intro-label">What the app does</span>
+        <p class="intro-desc">
+          Extracts strict JSON fields via an LLM and fails politely (HTTP <code>504</code>) if the API times out:
+        </p>
+        <div class="pill-list">
+          <code class="field-pill">title</code>
+          <code class="field-pill">category</code>
+          <code class="field-pill">sentiment</code>
+          <code class="field-pill">summary</code>
+          <code class="field-pill">key_points</code>
+          <code class="field-pill">action_items</code>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-header">
+          <h2>Input Text</h2>
+          <div class="samples">
+            <span class="samples-label">Try:</span>
+            <button type="button" class="chip" data-sample="bug">Bug</button>
+            <button type="button" class="chip" data-sample="meeting">Meeting</button>
+            <button type="button" class="chip" data-sample="support">Support</button>
+            <button type="button" class="chip" data-sample="feature">Feature</button>
+          </div>
+        </div>
+
+        <textarea
+          id="textInput"
+          placeholder="Paste a bug report, meeting summary, support ticket, or email here..."
+        ></textarea>
+
+        <div class="card-footer">
+          <label class="timeout-field" for="timeoutInput">
+            <span>Timeout</span>
+            <input id="timeoutInput" type="number" min="0.001" max="60" step="0.5" value="20" />
+            <span>sec</span>
+          </label>
+          <div class="btn-row">
+            <button type="button" id="timeoutBtn" class="btn btn-ghost">Test Timeout</button>
+            <button type="button" id="analyzeBtn" class="btn btn-primary">Analyze Text</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" id="tabJson" role="tab" aria-selected="true">
+              JSON Output
+            </button>
+            <button type="button" class="tab" id="tabPreview" role="tab" aria-selected="false">
+              Readable View
+            </button>
+          </div>
+          <button type="button" id="copyBtn" class="chip" disabled>Copy JSON</button>
+        </div>
+
+        <div id="statusBanner" class="banner hidden"></div>
+
+        <div id="jsonPanel" class="output-area">
+          <pre id="jsonOutput" class="json-pre">{
+  "hint": "Choose a sample or paste text on the left, then click Analyze Text."
+}</pre>
+        </div>
+
+        <div id="previewPanel" class="output-area hidden">
+          <div id="structuredPreview" class="preview-empty">
+            Run an analysis to inspect the formatted summary, key points, and action items.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/frontend/app.js"></script>
+</body>
+</html>
